@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+}
+
+enum SectionType {
+  HERO
+  ABOUT
+  AGENDA
+  SPEAKERS
+  SPONSORS
+  GALLERY
+  CONTACT
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+}
+
+enum SponsorTier {
+  PLATINUM
+  GOLD
+  SILVER
+  BRONZE
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      Role     @default(ADMIN)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Event {
+  id          String       @id @default(uuid())
+  title       String
+  slug        String       @unique
+  description String?
+  date        DateTime
+  venue       String?
+  heroImage   String?
+  isPublished Boolean      @default(false)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  themes      Theme[]
+  sections    Section[]
+  speakers    Speaker[]
+  sponsors    Sponsor[]
+  agendaItems AgendaItem[]
+  media       Media[]
+}
+
+model Theme {
+  id        String   @id @default(uuid())
+  name      String
+  isPreset  Boolean  @default(false)
+  eventId   String?
+  event     Event?   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  config    Json
+  isActive  Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Section {
+  id        String      @id @default(uuid())
+  eventId   String
+  event     Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  type      SectionType
+  title     String?
+  content   Json?
+  order     Int         @default(0)
+  isVisible Boolean     @default(true)
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+}
+
+model Speaker {
+  id          String @id @default(uuid())
+  eventId     String
+  event       Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name        String
+  title       String?
+  bio         String?
+  photo       String?
+  socialLinks Json?
+  order       Int    @default(0)
+}
+
+model Sponsor {
+  id      String      @id @default(uuid())
+  eventId String
+  event   Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  name    String
+  logo    String?
+  website String?
+  tier    SponsorTier @default(SILVER)
+  order   Int         @default(0)
+}
+
+model AgendaItem {
+  id          String   @id @default(uuid())
+  eventId     String
+  event       Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  startTime   DateTime
+  endTime     DateTime
+  speaker     String?
+  track       String?
+  order       Int      @default(0)
+}
+
+model Media {
+  id        String    @id @default(uuid())
+  eventId   String
+  event     Event     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  type      MediaType @default(IMAGE)
+  createdAt DateTime  @default(now())
+}

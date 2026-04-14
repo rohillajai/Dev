@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-secondary: #7c3aed;
+  --color-accent: #f59e0b;
+  --color-background: #ffffff;
+  --color-surface: #f8fafc;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --btn-radius: 8px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); }
+
+/* Smooth theme transitions */
+* { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 font-semibold hover:bg-primary-hover transition-all duration-200;
+    border-radius: var(--btn-radius);
+  }
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-6 py-3 font-semibold hover:bg-primary hover:text-white transition-all duration-200;
+    border-radius: var(--btn-radius);
+  }
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20;
+  }
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold text-text-primary mb-4 font-heading;
+  }
+  .section-subtitle {
+    @apply text-lg text-text-secondary max-w-2xl mx-auto;
+  }
+  .card {
+    @apply bg-surface rounded-xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-300;
+  }
+}
